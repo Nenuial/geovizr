@@ -20,7 +20,10 @@ gvz_render_multiple <- function(data, template, output_dir, merge = FALSE) {
     purrr::pmap(\(...) gvz_walk_multiple(template, output_dir, ...)) -> files
 
   if (merge) {
-    pdftools::pdf_combine(files, output = fs::path(output_dir, merge, ext = "pdf"))
+    pdftools::pdf_combine(
+      files,
+      output = fs::path(output_dir, merge, ext = "pdf")
+    )
   }
 }
 
@@ -104,7 +107,7 @@ gvz_quarto_make_presentation_yaml <- function() {
 #' gvz_quarto_get_presentation_yaml("Presentations/", "DF")
 gvz_quarto_get_presentation_yaml <- function(path, prefix) {
   download.file(
-    paste0("http://key.geoviews.ch/", prefix, "-", path, "/presentations.yml"),
+    paste0("https://key.geoviews.ch/", prefix, "-", path, "/presentations.yml"),
     paste0(path, "/Presentations/presentations.yml")
   )
 }
